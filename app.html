@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>Naturotherapy — Natural Healing Platform</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --green-deep: #1a3d2b;
+            --green-mid: #2e6b47;
+            --green-soft: #4a9668;
+            --green-pale: #a8d5b5;
+            --cream: #f5f0e8;
+            --cream-dark: #ede5d5;
+            --gold: #c9a84c;
+            --gold-light: #e8c97a;
+            --text-dark: #1c1c1c;
+            --text-mid: #4a4a4a;
+            --text-light: #7a7a7a;
+            --white: #ffffff;
+            --shadow: 0 4px 30px rgba(26, 61, 43, 0.12);
+            --shadow-lg: 0 12px 60px rgba(26, 61, 43, 0.18);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --nav-h: 60px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--cream);
+            background-image: url('data:image/svg+xml;utf8,<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><path d="M30,90 Q60,30 90,30 Q90,60 60,90 Q30,90 30,90 Z" fill="%232e6b47" opacity="0.04"/></svg>');
+            background-size: 150px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: rgba(26, 61, 43, 0.97);
+            backdrop-filter: blur(12px);
+            height: var(--nav-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .nav-logo span {
+            font-size: 1.4rem;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--green-pale);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Mobile Drawer */
+        .nav-drawer {
+            position: fixed;
+            top: var(--nav-h);
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 998;
+            background: var(--green-deep);
+            transform: translateX(-100%);
+            transition: transform 0.35s cubic-bezier(.4, 0, .2, 1);
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .nav-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 20px;
+        }
+
+        .drawer-links button {
+            background: none;
+            border: none;
+            color: var(--green-pale);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            padding: 14px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .drawer-links button:hover,
+        .drawer-links button.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .drawer-auth {
+            display: flex;
+            gap: 10px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .drawer-auth button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        #dbtn-login {
+            background: transparent;
+            border: 1.5px solid var(--green-pale);
+            color: var(--green-pale);
+        }
+
+        #dbtn-register {
+            background: var(--gold);
+            border: none;
+            color: var(--green-deep);
+        }
+
+        #dbtn-logout {
+            display: none;
+            background: transparent;
+            border: 1.5px solid #e88;
+            color: #e88;
+            width: 100%;
+        }
+
+        /* ===== PAGES ===== */
+        .page {
+            display: none;
+            padding-top: var(--nav-h);
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ===== HERO ===== */
+        #page-home {
+            background: linear-gradient(150deg, var(--green-deep) 0%, #2a5a3e 55%, #1e4a30 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(ellipse at 15% 60%, rgba(74, 150, 104, 0.25) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 15%, rgba(201, 168, 76, 0.18) 0%, transparent 50%);
+            overflow: hidden;
+        }
+
+        .floating-leaf {
+            position: absolute;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 3C21 3 14.5 2 9 7.5C4 12.5 3 20 3 20C3 20 10.5 19 15.5 14C21 8.5 21 3 21 3Z" fill="%23a8d5b5" opacity="0.35"/></svg>') no-repeat center;
+            background-size: contain;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatSway ease-in-out infinite alternate;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        @keyframes floatSway {
+            0% { transform: translateY(0) rotate(0deg) translateX(0); }
+            50% { transform: translateY(-30px) rotate(25deg) translateX(20px); }
+            100% { transform: translateY(-70px) rotate(-15deg) translateX(-15px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 48px 20px 40px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(201, 168, 76, 0.18);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 9vw, 4.2rem);
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero-title em {
+            color: var(--gold-light);
+            font-style: italic;
+        }
+
+        .hero-sub {
+            color: var(--green-pale);
+            font-size: 0.95rem;
+            max-width: 500px;
+            margin: 0 auto 32px;
+            line-height: 1.7;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--green-deep);
+            font-weight: 700;
+            padding: 13px 26px;
+            border-radius: 30px;
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(201, 168, 76, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(74, 150, 104, 0.6), 0 0 20px rgba(74, 150, 104, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            padding: 13px 26px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-outline:hover {
+            background: rgba(74, 150, 104, 0.15);
+            border-color: var(--green-soft);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(74, 150, 104, 0.5), 0 0 20px rgba(74, 150, 104, 0.5);
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat {
+            text-align: center;
+            padding: 24px 10px;
+            color: var(--white);
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            color: var(--gold-light);
+            display: block;
+        }
+
+        .stat-lbl {
+            font-size: 0.78rem;
+            color: var(--green-pale);
+            margin-top: 4px;
+        }
+
+        .features-section {
+            background: var(--cream);
+            padding: 52px 16px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: var(--green-soft);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            color: var(--green-deep);
+            line-height: 1.2;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 14px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 22px 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(168, 213, 181, 0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .feature-card:active {
+            transform: scale(0.97);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--green-mid), var(--green-soft));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin: 0 auto 14px;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--green-deep);
+            margin-bottom: 6px;
+        }
+
+        .feature-desc {
+            color: var(--text-mid);
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        /* ===== PAGE HERO ===== */
+        .page-hero {
+            background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+            padding: 40px 20px 36px;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .page-hero p {
+            color: var(--green-pale);
+            font-size: 0.88rem;
+        }
+
+        .section-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px 16px 60px;
+        }
+
+        /* ===== SEARCH & FILTER ===== */
+        .search-bar-wrap {
+            margin-bottom: 20px;
+        }
+
+        .search-bar-wrap input {
+            width: 100%;
+            padding: 13px 18px;
+            border: 2px solid var(--green-pale);
+            border-radius: 30px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            background: var(--white);
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        .search-bar-wrap input:focus {
+            border-color: var(--green-soft);
+        }
+
+        .filter-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 8px;
+            margin-bottom: 22px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            white-space: nowrap;
+            min-width: max-content;
+        }
+
+        .filter-tab {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 2px solid var(--green-pale);
+            background: transparent;
+            color: var(--green-mid);
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .filter-tab.active,
+        .filter-tab:hover {
+            background: var(--green-mid);
+            color: var(--white);
+            border-color: var(--green-mid);
+            box-shadow: 0 4px 15px rgba(74, 150, 104, 0.4), 0 0 10px rgba(74, 150, 104, 0.4);
+            transform: translateY(-1px);
+        }
+
+        /* ===== REMEDY CARDS ===== */
+        .remedies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .remedy-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(168, 213, 181, 0.3);
+            transition: all 0.3s;
+        }
+
+        .remedy-card:active {
+            transform: scale(0.99);
+        }
+
+        .remedy-header {
+            padding: 24px 20px 18px;
+            background: linear-gradient(135deg, #f0f7f2, #e8f4ec);
+        }
+
+        .remedy-emoji {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .remedy-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--green-deep);
+            margin-bottom: 6px;
+        }
+
+        .remedy-tag {
+            display: inline-block;
+            background: var(--green-pale);
+            color: var(--green-deep);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .remedy-body {
+            padding: 18px 20px;
+        }
+
+        .remedy-body p {
+            color: var(--text-mid);
+            font-size: 0.88rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .remedy-treatment {
+            background: var(--cream);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            font-size: 0.85rem;
+        }
+
+        .remedy-treatment strong {
+            color: var(--green-mid);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .remedy-treatment li {
+            color: var(--text-mid);
+            margin-left: 16px;
+            margin-bottom: 3px;
+        }
+
+        /* ===== FORMS ===== */
+        .form-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(168, 213, 181, 0.3);
+        }
+
+        .form-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green-deep);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--green-deep);
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--cream-dark);
+            border-radius: var(--radius-sm);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background: var(--cream);
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--green-soft);
+            background: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--green-mid), var(--green-soft));
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 8px 25px rgba(74, 150, 104, 0.5), 0 0 15px rgba(74, 150, 104, 0.6);
+        }
+
+        .submit-btn:active {
+            opacity: 0.85;
+            transform: scale(0.98);
+            box-shadow: 0 2px 10px rgba(74, 150, 104, 0.3);
+        }
+
+        /* ===== APPOINTMENT ===== */
+        .appt-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .info-box {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+            border-left: 4px solid var(--green-soft);
+        }
+
+        .info-box h3 {
+            color: var(--green-deep);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .info-box p,
+        .info-box li {
+            color: var(--text-mid);
+            font-size: 0.88rem;
+            line-height: 1.6;
+            margin-left: 16px;
+            margin-bottom: 3px;
+        }
+
+        .appt-item {
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            border: 1px solid var(--green-pale);
+        }
+
+        .appt-item .name {
+            font-weight: 600;
+            color: var(--green-deep);
+            font-size: 0.95rem;
+        }
+
+        .appt-item .meta {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-top: 3px;
+        }
+
+        .appt-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: #dcf5e6;
+            color: #1e6b3a;
+            margin-top: 8px;
+        }
+
+        /* ===== DIET ===== */
+        .diet-controls {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .diet-plan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .meal-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .meal-header {
+            background: linear-gradient(135deg, var(--green-mid), var(--green-soft));
+            padding: 14px 18px;
+            color: var(--white);
+        }
+
+        .meal-header h3 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .meal-header p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .meal-body {
+            padding: 14px 18px;
+        }
+
+        .meal-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--cream-dark);
+            font-size: 0.88rem;
+            color: var(--text-mid);
+        }
+
+        .meal-item:last-child {
+            border-bottom: none;
+        }
+
+        .meal-item span {
+            font-size: 1.1rem;
+        }
+
+        .calorie-badge {
+            display: inline-block;
+            background: var(--cream-dark);
+            color: var(--text-mid);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        /* ===== TIPS ===== */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .tip-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(168, 213, 181, 0.3);
+        }
+
+        .tip-top {
+            padding: 24px 22px 18px;
+            background: linear-gradient(135deg, #f0f7f2, #e8f4ec);
+        }
+
+        .tip-cat {
+            display: inline-block;
+            background: var(--green-pale);
+            color: var(--green-deep);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .tip-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--green-deep);
+        }
+
+        .tip-body {
+            padding: 18px 22px;
+        }
+
+        .tip-body p {
+            color: var(--text-mid);
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .tip-footer {
+            padding: 12px 22px;
+            border-top: 1px solid var(--cream-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tip-author {
+            font-size: 0.78rem;
+            color: var(--text-light);
+        }
+
+        .tip-read {
+            font-size: 0.82rem;
+            color: var(--green-soft);
+            font-weight: 600;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* ===== ADMIN ===== */
+        .admin-tabs {
+            display: flex;
+            overflow-x: auto;
+            gap: 6px;
+            padding-bottom: 10px;
+            margin-bottom: 22px;
+        }
+
+        .admin-tab-btn {
+            padding: 10px 16px;
+            border-radius: 20px;
+            border: 2px solid var(--green-pale);
+            background: transparent;
+            color: var(--green-mid);
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .admin-tab-btn.active,
+        .admin-tab-btn:hover {
+            background: var(--green-mid);
+            color: var(--white);
+            border-color: var(--green-mid);
+            box-shadow: 0 4px 15px rgba(74, 150, 104, 0.4), 0 0 10px rgba(74, 150, 104, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .admin-panel {
+            display: none;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .a-stat {
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            padding: 18px 14px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-top: 4px solid var(--green-soft);
+        }
+
+        .a-stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--green-deep);
+        }
+
+        .a-stat-lbl {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* TABLE — scrollable on mobile */
+        .table-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: var(--radius);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 480px;
+            background: var(--white);
+            border-radius: var(--radius);
+        }
+
+        .data-table th {
+            background: var(--green-deep);
+            color: var(--white);
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        .data-table td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--cream-dark);
+            font-size: 0.88rem;
+            color: var(--text-mid);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tbl-action {
+            padding: 5px 10px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-right: 4px;
+        }
+
+        .tbl-edit {
+            background: #fff3d0;
+            color: #8a6000;
+        }
+
+        .tbl-delete {
+            background: #ffe0e0;
+            color: #8a0000;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(10, 30, 20, 0.75);
+            backdrop-filter: blur(6px);
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 24px 24px 0 0;
+            padding: 28px 22px 36px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 -10px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        @media(min-width:520px) {
+            .modal-overlay {
+                align-items: center;
+            }
+
+            .modal {
+                border-radius: var(--radius);
+                max-width: 420px;
+            }
+        }
+
+        .modal-handle {
+            width: 40px;
+            height: 4px;
+            background: var(--cream-dark);
+            border-radius: 2px;
+            margin: 0 auto 20px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--cream-dark);
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .modal h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green-deep);
+            margin-bottom: 4px;
+        }
+
+        .modal p.sub {
+            color: var(--text-light);
+            font-size: 0.88rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 24px;
+            background: var(--cream);
+            border-radius: 30px;
+            padding: 4px;
+        }
+
+        .modal-tab {
+            flex: 1;
+            padding: 9px;
+            border: none;
+            border-radius: 26px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: none;
+            color: var(--text-light);
+        }
+
+        .modal-tab.active {
+            background: var(--green-mid);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .modal-form {
+            display: none;
+        }
+
+        .modal-form.active {
+            display: block;
+        }
+
+        .success-msg {
+            background: #dcf5e6;
+            color: #1e6b3a;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-top: 12px;
+            display: none;
+            text-align: center;
+        }
+
+        /* ===== BOTTOM NAV (mobile) ===== */
+        .bottom-nav {
+            display: flex;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 990;
+            background: rgba(26, 61, 43, 0.97);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(168, 213, 181, 0.2);
+            padding: 6px 0 env(safe-area-inset-bottom, 6px);
+        }
+
+        .bnav-btn {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px 2px;
+            transition: all 0.2s;
+        }
+
+        .bnav-btn span.ico {
+            font-size: 1.3rem;
+        }
+
+        .bnav-btn span.lbl {
+            font-size: 0.6rem;
+            color: var(--green-pale);
+            letter-spacing: 0.02em;
+        }
+
+        .bnav-btn.active span.lbl {
+            color: var(--gold-light);
+        }
+
+        .bnav-btn.active span.ico {
+            transform: translateY(-2px);
+        }
+
+        /* Add bottom padding so content doesn't hide behind bottom nav */
+        .page {
+            padding-bottom: 70px;
+        }
+
+        /* ===== TOAST ===== */
+        #toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(30px);
+            z-index: 9999;
+            background: var(--green-deep);
+            color: var(--white);
+            padding: 12px 22px;
+            border-radius: 24px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            font-size: 0.88rem;
+            opacity: 0;
+            transition: all 0.35s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--green-deep);
+            color: var(--green-pale);
+            text-align: center;
+            padding: 28px 16px 90px;
+            font-size: 0.82rem;
+        }
+
+        footer strong {
+            color: var(--gold-light);
+        }
+
+        /* ===== DESKTOP OVERRIDES ===== */
+        @media(min-width:768px) {
+            :root {
+                --nav-h: 68px;
+            }
+
+            .hamburger {
+                display: none;
+            }
+
+            .bottom-nav {
+                display: none;
+            }
+
+            .page {
+                padding-bottom: 0;
+            }
+
+            .nav-desktop {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+            }
+
+            .nav-desktop button {
+                background: none;
+                border: none;
+                color: var(--green-pale);
+                font-family: 'DM Sans', sans-serif;
+                font-size: 0.88rem;
+                padding: 8px 12px;
+                border-radius: 20px;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+            .nav-desktop button:hover,
+            .nav-desktop button.active {
+                background: var(--green-soft);
+                color: var(--white);
+            }
+
+            .nav-auth-desktop {
+                display: flex;
+                gap: 8px;
+            }
+
+            .nav-auth-desktop button {
+                font-family: 'DM Sans', sans-serif;
+                font-size: 0.85rem;
+                cursor: pointer;
+                padding: 8px 18px;
+                border-radius: 20px;
+                transition: all 0.2s;
+            }
+
+            #dkbtn-login {
+                background: transparent;
+                border: 1.5px solid var(--green-pale);
+                color: var(--green-pale);
+            }
+
+            #dkbtn-login:hover {
+                background: var(--green-pale);
+                color: var(--green-deep);
+            }
+
+            #dkbtn-register {
+                background: var(--gold);
+                border: none;
+                color: var(--green-deep);
+                font-weight: 600;
+            }
+
+            #dkbtn-register:hover {
+                background: var(--gold-light);
+            }
+
+            #dkbtn-logout {
+                display: none;
+                background: transparent;
+                border: 1.5px solid #e88;
+                color: #e88;
+            }
+
+            #dkbtn-logout:hover {
+                background: #e88;
+                color: #fff;
+            }
+
+            .appt-layout {
+                flex-direction: row;
+                gap: 30px;
+            }
+
+            .appt-layout>div {
+                flex: 1;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .admin-stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .diet-controls {
+                flex-direction: row;
+            }
+
+            #toast {
+                bottom: 30px;
+            }
+
+            .stats-row {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .nav-desktop,
+        .nav-auth-desktop {
+            display: none;
+        }
+
+        @media(min-width:768px) {
+
+            .nav-desktop,
+            .nav-auth-desktop {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== NAV ===== -->
+    <nav>
+        <div class="nav-logo" onclick="showPage('home',null)"><span>🌿</span> Naturotherapy</div>
+        <!-- Desktop links -->
+        <div class="nav-desktop">
+            <button class="active" onclick="showPage('home',this)">Home</button>
+            <button onclick="showPage('remedies',this)">Remedies</button>
+            <button onclick="showPage('appointment',this)">Appointments</button>
+            <button onclick="showPage('diet',this)">Diet</button>
+            <button onclick="showPage('tips',this)">Health Tips</button>
+            <button onclick="showPage('admin',this)">Admin</button>
+        </div>
+        <div class="nav-auth-desktop">
+            <button id="dkbtn-login" onclick="openModal('login')">Login</button>
+            <button id="dkbtn-register" onclick="openModal('register')">Register</button>
+            <button id="dkbtn-logout" onclick="logout()">Logout</button>
+        </div>
+        <!-- Mobile hamburger -->
+        <button class="hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="nav-drawer" id="nav-drawer">
+        <div class="drawer-links">
+            <button onclick="showPage('home',null);closeDrawer()">🏠 Home</button>
+            <button onclick="showPage('remedies',null);closeDrawer()">🌿 Remedies</button>
+            <button onclick="showPage('appointment',null);closeDrawer()">📅 Appointments</button>
+            <button onclick="showPage('diet',null);closeDrawer()">🥗 Diet Planner</button>
+            <button onclick="showPage('tips',null);closeDrawer()">📰 Health Tips</button>
+            <button onclick="showPage('admin',null);closeDrawer()">⚙️ Admin Panel</button>
+        </div>
+        <div class="drawer-auth">
+            <button id="dbtn-login" onclick="openModal('login');closeDrawer()">Login</button>
+            <button id="dbtn-register" onclick="openModal('register');closeDrawer()">Register</button>
+            <button id="dbtn-logout" onclick="logout();closeDrawer()">Logout</button>
+        </div>
+    </div>
+
+    <!-- ===== HOME ===== -->
+    <div id="page-home" class="page active">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🌱 Natural Healing System</div>
+            <h1 class="hero-title">Heal Naturally,<br /><em>Live Fully</em></h1>
+            <p class="hero-sub">Discover Naturopathy — personalized remedies, diet plans, yoga guidance & expert
+                consultations rooted in nature's wisdom.</p>
+            <div class="hero-btns">
+                <button class="btn-primary" onclick="showPage('remedies',null)">Explore Remedies</button>
+                <button class="btn-outline" onclick="showPage('appointment',null)">Book Consultation</button>
+            </div>
+        </div>
+        <div class="stats-row">
+            <div class="stat"><span class="stat-num">500+</span>
+                <div class="stat-lbl">Remedies</div>
+            </div>
+            <div class="stat"><span class="stat-num">1200+</span>
+                <div class="stat-lbl">Patients</div>
+            </div>
+            <div class="stat"><span class="stat-num">50+</span>
+                <div class="stat-lbl">Practitioners</div>
+            </div>
+            <div class="stat"><span class="stat-num">30+</span>
+                <div class="stat-lbl">Diet Plans</div>
+            </div>
+        </div>
+        <div class="features-section">
+            <div class="section-header">
+                <div class="section-tag">What We Offer</div>
+                <h2 class="section-title">Your Wellness Platform</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" onclick="showPage('remedies',null)">
+                    <div class="feature-icon">🌿</div>
+                    <div class="feature-title">Remedies</div>
+                    <div class="feature-desc">Natural cures for 30+ conditions</div>
+                </div>
+                <div class="feature-card" onclick="showPage('appointment',null)">
+                    <div class="feature-icon">📅</div>
+                    <div class="feature-title">Appointments</div>
+                    <div class="feature-desc">Book online or in-person</div>
+                </div>
+                <div class="feature-card" onclick="showPage('diet',null)">
+                    <div class="feature-icon">🥗</div>
+                    <div class="feature-title">Diet Plans</div>
+                    <div class="feature-desc">Personalized diet charts</div>
+                </div>
+                <div class="feature-card" onclick="showPage('tips',null)">
+                    <div class="feature-icon">📰</div>
+                    <div class="feature-title">Health Tips</div>
+                    <div class="feature-desc">Daily wellness articles</div>
+                </div>
+                <div class="feature-card" onclick="openModal('register')">
+                    <div class="feature-icon">🔐</div>
+                    <div class="feature-title">Dashboard</div>
+                    <div class="feature-desc">Track your journey</div>
+                </div>
+                <div class="feature-card" onclick="showPage('admin',null)">
+                    <div class="feature-icon">⚙️</div>
+                    <div class="feature-title">Admin</div>
+                    <div class="feature-desc">Manage content & users</div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <p>🌿 <strong>Naturotherapy</strong> — Vedika Dhote · Nikhil Dharne · Faizal Salat</p>
+            <p style="margin-top:6px">B.Com (IT) Sem-VI · Janata Mahavidyalaya, Chandrapur · 2025–26</p>
+        </footer>
+    </div>
+
+    <!-- ===== REMEDIES ===== -->
+    <div id="page-remedies" class="page">
+        <div class="page-hero">
+            <h1>🌿 Natural Remedies</h1>
+            <p>Evidence-based naturopathic treatments</p>
+        </div>
+        <div class="section-wrap">
+            <div class="search-bar-wrap">
+                <input type="text" id="remedy-search" placeholder="Search condition or remedy…"
+                    oninput="filterRemedies()" />
+            </div>
+            <div class="filter-scroll">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" onclick="setFilter('all',this)">All</button>
+                    <button class="filter-tab" onclick="setFilter('Digestive',this)">Digestive</button>
+                    <button class="filter-tab" onclick="setFilter('Metabolic',this)">Metabolic</button>
+                    <button class="filter-tab" onclick="setFilter('Respiratory',this)">Respiratory</button>
+                    <button class="filter-tab" onclick="setFilter('Mental Health',this)">Mental Health</button>
+                    <button class="filter-tab" onclick="setFilter('Skin',this)">Skin</button>
+                    <button class="filter-tab" onclick="setFilter('Joint',this)">Joint & Bone</button>
+                </div>
+            </div>
+            <div class="remedies-grid" id="remedies-grid"></div>
+        </div>
+    </div>
+
+    <!-- ===== APPOINTMENT ===== -->
+    <div id="page-appointment" class="page">
+        <div class="page-hero">
+            <h1>📅 Book Appointment</h1>
+            <p>Schedule a consultation with our practitioners</p>
+        </div>
+        <div class="section-wrap">
+            <div class="appt-layout">
+                <div>
+                    <div class="form-card">
+                        <h2>New Appointment</h2>
+                        <div class="form-group"><label>Full Name *</label><input type="text" id="appt-name"
+                                placeholder="Your full name" /></div>
+                        <div class="form-group"><label>Email *</label><input type="email" id="appt-email"
+                                placeholder="your@email.com" /></div>
+                        <div class="form-group"><label>Phone</label><input type="tel" id="appt-phone"
+                                placeholder="+91 9876543210" /></div>
+                        <div class="form-group"><label>Health Concern *</label>
+                            <select id="appt-concern">
+                                <option value="">-- Select --</option>
+                                <option>Diabetes Management</option>
+                                <option>Digestive Issues</option>
+                                <option>Stress & Anxiety</option>
+                                <option>Skin Problems</option>
+                                <option>Weight Management</option>
+                                <option>Joint Pain</option>
+                                <option>Respiratory Issues</option>
+                                <option>General Wellness</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Preferred Date *</label><input type="date" id="appt-date" />
+                        </div>
+                        <div class="form-group"><label>Consultation Type</label>
+                            <select id="appt-type">
+                                <option>Online (Video Call)</option>
+                                <option>In-Person Visit</option>
+                                <option>Home Service</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Notes</label><textarea id="appt-notes"
+                                placeholder="Describe symptoms or queries…"></textarea></div>
+                        <button class="submit-btn" onclick="bookAppointment()">✅ Confirm Booking</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="info-box">
+                        <h3>🕐 Clinic Timings</h3>
+                        <p>Mon–Sat: 9 AM – 7 PM</p>
+                        <p>Sunday: 10 AM – 2 PM</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>📋 What to Expect</h3>
+                        <ul>
+                            <li>Initial consultation: 45–60 mins</li>
+                            <li>Health history assessment</li>
+                            <li>Personalized treatment plan</li>
+                            <li>Diet & lifestyle advice</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h3>📌 Your Bookings</h3>
+                        <div id="appt-list">
+                            <p style="color:var(--text-light);font-size:0.88rem">No appointments yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DIET PLANNER ===== -->
+    <div id="page-diet" class="page">
+        <div class="page-hero">
+            <h1>🥗 Diet Planner</h1>
+            <p>Personalized naturopathic diet charts</p>
+        </div>
+        <div class="section-wrap">
+            <div class="diet-controls">
+                <div class="form-group" style="margin:0;flex:1">
+                    <label>Health Condition</label>
+                    <select id="diet-condition" onchange="generateDiet()">
+                        <option value="general">General Wellness</option>
+                        <option value="diabetes">Diabetes</option>
+                        <option value="weight">Weight Loss</option>
+                        <option value="digestion">Digestion</option>
+                        <option value="stress">Stress Relief</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin:0;flex:1">
+                    <label>Body Type</label>
+                    <select onchange="generateDiet()">
+                        <option>Vata (Lean/Dry)</option>
+                        <option>Pitta (Medium/Hot)</option>
+                        <option>Kapha (Heavy/Slow)</option>
+                    </select>
+                </div>
+            </div>
+            <div id="diet-plan-output" class="diet-plan-grid"></div>
+        </div>
+    </div>
+
+    <!-- ===== HEALTH TIPS ===== -->
+    <div id="page-tips" class="page">
+        <div class="page-hero">
+            <h1>📰 Health Tips & Blogs</h1>
+            <p>Daily wellness wisdom from nature</p>
+        </div>
+        <div class="section-wrap">
+            <div class="tips-grid" id="tips-grid"></div>
+        </div>
+    </div>
+
+    <!-- ===== ADMIN ===== -->
+    <div id="page-admin" class="page">
+        <div class="page-hero">
+            <h1>⚙️ Admin Panel</h1>
+            <p>Manage content, users & appointments</p>
+        </div>
+        <div class="section-wrap">
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" onclick="adminTab('overview',this)">📊 Overview</button>
+                <button class="admin-tab-btn" onclick="adminTab('manage-remedies',this)">🌿 Remedies</button>
+                <button class="admin-tab-btn" onclick="adminTab('manage-users',this)">👥 Users</button>
+                <button class="admin-tab-btn" onclick="adminTab('manage-appts',this)">📅 Appointments</button>
+                <button class="admin-tab-btn" onclick="adminTab('add-remedy',this)">➕ Add Remedy</button>
+            </div>
+
+            <div id="admin-overview" class="admin-panel active">
+                <div class="admin-stats">
+                    <div class="a-stat">
+                        <div class="a-stat-num" id="stat-users">2</div>
+                        <div class="a-stat-lbl">Users</div>
+                    </div>
+                    <div class="a-stat">
+                        <div class="a-stat-num" id="stat-appts">0</div>
+                        <div class="a-stat-lbl">Appointments</div>
+                    </div>
+                    <div class="a-stat">
+                        <div class="a-stat-num">8</div>
+                        <div class="a-stat-lbl">Remedies</div>
+                    </div>
+                    <div class="a-stat">
+                        <div class="a-stat-num">6</div>
+                        <div class="a-stat-lbl">Articles</div>
+                    </div>
+                </div>
+                <div class="form-card">
+                    <h2>Activity Log</h2>
+                    <div class="table-scroll" style="margin-top:14px">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Event</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activity-log">
+                                <tr>
+                                    <td>System started</td>
+                                    <td>Now</td>
+                                    <td><span class="appt-badge">Active</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-manage-remedies" class="admin-panel">
+                <div class="form-card">
+                    <h2>All Remedies</h2>
+                    <div class="table-scroll" style="margin-top:14px">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-remedies-table"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-manage-users" class="admin-panel">
+                <div class="form-card">
+                    <h2>Registered Users</h2>
+                    <div class="table-scroll" style="margin-top:14px">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-table">
+                                <tr>
+                                    <td>Admin</td>
+                                    <td>admin@naturotherapy.com</td>
+                                    <td>Admin</td>
+                                    <td><button class="tbl-action tbl-edit">Edit</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Demo User</td>
+                                    <td>user@example.com</td>
+                                    <td>User</td>
+                                    <td><button class="tbl-action tbl-edit">Edit</button><button
+                                            class="tbl-action tbl-delete">Delete</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-manage-appts" class="admin-panel">
+                <div class="form-card">
+                    <h2>All Appointments</h2>
+                    <div class="table-scroll" style="margin-top:14px">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Concern</th>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-appts-table">
+                                <tr>
+                                    <td colspan="5" style="text-align:center;color:var(--text-light)">No appointments
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-add-remedy" class="admin-panel">
+                <div class="form-card">
+                    <h2>Add New Remedy</h2>
+                    <div class="form-group"><label>Disease Name</label><input type="text" id="new-disease"
+                            placeholder="e.g. Migraine" /></div>
+                    <div class="form-group"><label>Category</label>
+                        <select id="new-cat">
+                            <option>Digestive</option>
+                            <option>Metabolic</option>
+                            <option>Respiratory</option>
+                            <option>Mental Health</option>
+                            <option>Skin</option>
+                            <option>Joint</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Description</label><textarea id="new-desc"
+                            placeholder="Brief description…"></textarea></div>
+                    <div class="form-group"><label>Treatments (comma-separated)</label><input type="text"
+                            id="new-treatments" placeholder="Ginger tea, Yoga, Lemon water…" /></div>
+                    <div class="form-group"><label>Emoji</label><input type="text" id="new-emoji" placeholder="🌿"
+                            style="width:72px" /></div>
+                    <button class="submit-btn" onclick="addRemedy()">➕ Add Remedy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== AUTH MODAL ===== -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal">
+            <div class="modal-handle"></div>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2>Welcome</h2>
+            <p class="sub">Your natural healing journey</p>
+            <div class="modal-tabs">
+                <button class="modal-tab active" onclick="switchTab('login')">Login</button>
+                <button class="modal-tab" onclick="switchTab('register')">Register</button>
+            </div>
+            <div class="modal-form active" id="form-login">
+                <div class="form-group"><label>Email</label><input type="email" id="login-email"
+                        placeholder="your@email.com" /></div>
+                <div class="form-group"><label>Password</label><input type="password" id="login-pass"
+                        placeholder="Password" /></div>
+                <button class="submit-btn" onclick="doLogin()">Login</button>
+                <div class="success-msg" id="login-success">✅ Login successful!</div>
+            </div>
+            <div class="modal-form" id="form-register">
+                <div class="form-group"><label>Full Name</label><input type="text" id="reg-name"
+                        placeholder="Your name" /></div>
+                <div class="form-group"><label>Email</label><input type="email" id="reg-email"
+                        placeholder="your@email.com" /></div>
+                <div class="form-group"><label>Password</label><input type="password" id="reg-pass"
+                        placeholder="Min 6 characters" /></div>
+                <div class="form-group"><label>Health Goal</label>
+                    <select id="reg-goal">
+                        <option>General Wellness</option>
+                        <option>Weight Management</option>
+                        <option>Manage a Condition</option>
+                        <option>Mental Wellbeing</option>
+                    </select>
+                </div>
+                <button class="submit-btn" onclick="doRegister()">Create Account</button>
+                <div class="success-msg" id="reg-success">✅ Account created!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== BOTTOM NAV (mobile only) ===== -->
+    <div class="bottom-nav">
+        <button class="bnav-btn active" onclick="showPage('home',null);setBottomActive(this)"><span
+                class="ico">🏠</span><span class="lbl">Home</span></button>
+        <button class="bnav-btn" onclick="showPage('remedies',null);setBottomActive(this)"><span
+                class="ico">🌿</span><span class="lbl">Remedies</span></button>
+        <button class="bnav-btn" onclick="showPage('appointment',null);setBottomActive(this)"><span
+                class="ico">📅</span><span class="lbl">Book</span></button>
+        <button class="bnav-btn" onclick="showPage('diet',null);setBottomActive(this)"><span class="ico">🥗</span><span
+                class="lbl">Diet</span></button>
+        <button class="bnav-btn" onclick="showPage('tips',null);setBottomActive(this)"><span class="ico">📰</span><span
+                class="lbl">Tips</span></button>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+        // ===== DATA =====
+        const remedyData = [
+            { name: "Irritable Bowel Syndrome", cat: "Digestive", emoji: "🫁", desc: "A functional gut disorder causing bloating, cramps, and altered bowel habits.", treatments: ["Aloe vera juice (morning empty stomach)", "Fennel seed tea after meals", "Probiotic-rich curd", "Pawanmuktasana yoga poses", "Avoid processed and fried foods"] },
+            { name: "Type 2 Diabetes", cat: "Metabolic", emoji: "🩸", desc: "A metabolic condition of elevated blood sugar due to insulin resistance.", treatments: ["Bitter gourd (karela) juice daily", "Fenugreek seeds soaked overnight", "30-min morning walk", "Avoid white sugar & refined carbs", "Cinnamon water (1 tsp in warm water)"] },
+            { name: "Asthma & Bronchitis", cat: "Respiratory", emoji: "🫀", desc: "Inflammatory airway conditions causing breathlessness and wheezing.", treatments: ["Steam inhalation with eucalyptus oil", "Honey + black pepper in warm water", "Pranayama (Anulom-Vilom 15 min)", "Avoid cold foods and dairy", "Turmeric milk at bedtime"] },
+            { name: "Stress & Anxiety", cat: "Mental Health", emoji: "🧠", desc: "Chronic mental tension leading to restlessness, insomnia and fatigue.", treatments: ["Ashwagandha root powder with milk", "Brahmi oil scalp massage", "Meditation 20 min daily", "Lavender aromatherapy", "Reduce caffeine, increase magnesium foods"] },
+            { name: "Eczema & Psoriasis", cat: "Skin", emoji: "🌼", desc: "Chronic skin inflammation causing itching, redness, and scaling.", treatments: ["Neem paste application on affected areas", "Coconut oil moisturization", "Avoid synthetic fabrics", "Aloe vera gel directly on skin", "Manjistha herbal tea for blood purification"] },
+            { name: "Osteoarthritis", cat: "Joint", emoji: "🦴", desc: "Degenerative joint disease causing stiffness, pain and reduced mobility.", treatments: ["Ginger and turmeric anti-inflammatory tea", "Warm sesame oil massage", "Gentle Yoga: Tadasana, Virabhadrasana", "Increase calcium-rich natural foods", "Avoid nightshade vegetables"] },
+            { name: "Hypertension", cat: "Metabolic", emoji: "❤️", desc: "Persistently elevated blood pressure that strains the cardiovascular system.", treatments: ["Garlic clove on empty stomach", "Hibiscus flower tea", "DASH diet (fruits, vegetables, whole grains)", "Avoid salt, pickles and processed foods", "Deep breathing 10 min twice daily"] },
+            { name: "Constipation", cat: "Digestive", emoji: "🌱", desc: "Infrequent, difficult bowel movements due to poor gut motility.", treatments: ["Triphala churna at bedtime with warm water", "Flaxseed with water morning", "Drink 3 liters of water daily", "Prune juice or soaked raisins", "Early morning walk and abdominal massage"] },
+        ];
+
+        const tipsData = [
+            { cat: "Morning Routine", title: "The Power of Morning Sun Gazing", body: "Expose yourself to early morning sunlight for 10–15 minutes. This regulates circadian rhythm, boosts vitamin D, and improves serotonin levels naturally.", author: "Dr. R. Natarajan", date: "Mar 2025" },
+            { cat: "Herbal Therapy", title: "Turmeric: Nature's Most Potent Anti-Inflammatory", body: "Curcumin in turmeric inhibits inflammatory pathways. Mix half tsp turmeric and a pinch of black pepper in warm milk. Best taken at night for deep healing.", author: "Ayurveda Desk", date: "Mar 2025" },
+            { cat: "Yoga", title: "5 Asanas That Boost Immunity Naturally", body: "Sarvangasana, Halasana, Bhujangasana, Vrikshasana and Shavasana together stimulate the lymphatic system and support natural immunity when practiced daily.", author: "Yoga Wellness", date: "Feb 2025" },
+            { cat: "Hydro Therapy", title: "Cold & Hot Water Therapy for Circulation", body: "Alternating between hot and cold water during bathing significantly improves peripheral circulation and reduces inflammation in joints.", author: "Hydro Clinic", date: "Feb 2025" },
+            { cat: "Diet & Nutrition", title: "Seasonal Eating: Why It Transforms Health", body: "Eating fruits and vegetables in season provides maximum nutritional value and aligns your gut microbiome with nature's cycles, dramatically improving digestion.", author: "Nutrition Research", date: "Jan 2025" },
+            { cat: "Mind-Body", title: "Pranayama & Its Effect on the Nervous System", body: "Regular practice of Nadi Shodhana (alternate nostril breathing) balances the autonomic nervous system, reducing cortisol and activating the parasympathetic state.", author: "Breathing Institute", date: "Jan 2025" },
+        ];
+
+        const dietPlans = {
+            general: [
+                { time: "Early Morning", icon: "🌅", desc: "6:30 AM", items: [{ e: "💧", n: "Warm lemon water", cal: "5 kcal" }, { e: "🌿", n: "Soaked methi seeds", cal: "15 kcal" }] },
+                { time: "Breakfast", icon: "🌞", desc: "8:00 AM", items: [{ e: "🥣", n: "Oats with banana", cal: "280 kcal" }, { e: "🫐", n: "Seasonal fruits", cal: "80 kcal" }, { e: "🥛", n: "Low-fat milk", cal: "90 kcal" }] },
+                { time: "Mid Morning", icon: "🍵", desc: "11:00 AM", items: [{ e: "🌿", n: "Green / Tulsi tea", cal: "5 kcal" }, { e: "🥜", n: "Handful of nuts", cal: "160 kcal" }] },
+                { time: "Lunch", icon: "🌤", desc: "1:00 PM", items: [{ e: "🍚", n: "Brown rice (1 cup)", cal: "215 kcal" }, { e: "🥗", n: "Seasonal sabzi", cal: "120 kcal" }, { e: "🫘", n: "Dal (lentils)", cal: "180 kcal" }, { e: "🥛", n: "Curd (100g)", cal: "60 kcal" }] },
+                { time: "Evening", icon: "🌆", desc: "5:00 PM", items: [{ e: "🍎", n: "Apple or Papaya", cal: "70 kcal" }, { e: "☕", n: "Herbal tea", cal: "5 kcal" }] },
+                { time: "Dinner", icon: "🌙", desc: "7:30 PM", items: [{ e: "🫓", n: "Multigrain roti (2)", cal: "180 kcal" }, { e: "🥦", n: "Steamed vegetables", cal: "90 kcal" }, { e: "🫕", n: "Light soup / dal", cal: "100 kcal" }] },
+            ],
+            diabetes: [
+                { time: "Early Morning", icon: "🌅", desc: "6:00 AM", items: [{ e: "🥒", n: "Bitter gourd juice", cal: "20 kcal" }, { e: "🌿", n: "Methi water", cal: "10 kcal" }] },
+                { time: "Breakfast", icon: "🌞", desc: "8:00 AM", items: [{ e: "🌾", n: "Oats porridge (no sugar)", cal: "150 kcal" }, { e: "🥚", n: "Boiled egg white", cal: "60 kcal" }] },
+                { time: "Lunch", icon: "🌤", desc: "1:00 PM", items: [{ e: "🫘", n: "Mixed legumes bowl", cal: "200 kcal" }, { e: "🥗", n: "Raw salad", cal: "50 kcal" }, { e: "🫓", n: "Jowar roti (1)", cal: "90 kcal" }] },
+                { time: "Evening", icon: "🌆", desc: "5:00 PM", items: [{ e: "🥕", n: "Raw carrot sticks", cal: "30 kcal" }, { e: "🌿", n: "Cinnamon tea", cal: "5 kcal" }] },
+                { time: "Dinner", icon: "🌙", desc: "7:00 PM", items: [{ e: "🥦", n: "Stir-fried vegetables", cal: "80 kcal" }, { e: "🫘", n: "Moong dal", cal: "150 kcal" }] },
+            ],
+            weight: [
+                { time: "Early Morning", icon: "🌅", desc: "6:00 AM", items: [{ e: "💧", n: "2 glasses warm lemon water", cal: "5 kcal" }] },
+                { time: "Breakfast", icon: "🌞", desc: "8:00 AM", items: [{ e: "🥗", n: "Vegetable upma", cal: "200 kcal" }, { e: "🍵", n: "Green tea (no sugar)", cal: "3 kcal" }] },
+                { time: "Lunch", icon: "🌤", desc: "12:30 PM", items: [{ e: "🫓", n: "2 wheat rotis", cal: "180 kcal" }, { e: "🥗", n: "Palak sabzi", cal: "80 kcal" }, { e: "🥛", n: "Buttermilk", cal: "40 kcal" }] },
+                { time: "Dinner", icon: "🌙", desc: "7:00 PM", items: [{ e: "🥣", n: "Vegetable soup", cal: "60 kcal" }, { e: "🫘", n: "Boiled sprouts", cal: "80 kcal" }] },
+            ],
+            digestion: [
+                { time: "Morning", icon: "🌅", desc: "6:30 AM", items: [{ e: "🌿", n: "Triphala water", cal: "10 kcal" }, { e: "💧", n: "Warm water (2 glasses)", cal: "0 kcal" }] },
+                { time: "Breakfast", icon: "🌞", desc: "8:30 AM", items: [{ e: "🍌", n: "Banana + curd", cal: "180 kcal" }, { e: "🥛", n: "Probiotic lassi", cal: "90 kcal" }] },
+                { time: "Lunch", icon: "🌤", desc: "1:00 PM", items: [{ e: "🍚", n: "Khichdi (rice+moong)", cal: "300 kcal" }, { e: "🫘", n: "Curd (100g)", cal: "60 kcal" }] },
+                { time: "Dinner", icon: "🌙", desc: "7:00 PM", items: [{ e: "🥣", n: "Vegetable daliya", cal: "200 kcal" }, { e: "🌿", n: "Jeera water after meal", cal: "5 kcal" }] },
+            ],
+            stress: [
+                { time: "Morning", icon: "🌅", desc: "7:00 AM", items: [{ e: "🌿", n: "Ashwagandha warm milk", cal: "120 kcal" }, { e: "🍌", n: "Banana (magnesium)", cal: "90 kcal" }] },
+                { time: "Breakfast", icon: "🌞", desc: "9:00 AM", items: [{ e: "🌾", n: "Whole grain toast + nut butter", cal: "250 kcal" }, { e: "🫐", n: "Berries (antioxidants)", cal: "60 kcal" }] },
+                { time: "Lunch", icon: "🌤", desc: "1:30 PM", items: [{ e: "🥗", n: "Quinoa vegetable bowl", cal: "300 kcal" }, { e: "🥛", n: "Curd (cooling)", cal: "60 kcal" }] },
+                { time: "Dinner", icon: "🌙", desc: "7:30 PM", items: [{ e: "🥛", n: "Warm turmeric milk", cal: "100 kcal" }, { e: "🫘", n: "Light dal soup", cal: "120 kcal" }] },
+            ],
+        };
+
+        // ===== STATE =====
+        let currentFilter = 'all', appointments = [], customRemedies = [...remedyData];
+
+        // ===== LEAF GENERATOR =====
+        function generateLeaves() {
+            const hero = document.querySelector('.hero-bg');
+            if (!hero) return;
+            for (let i = 0; i < 15; i++) {
+                let leaf = document.createElement('div');
+                leaf.className = 'floating-leaf';
+                leaf.style.left = Math.random() * 100 + '%';
+                leaf.style.top = Math.random() * 100 + '%';
+                leaf.style.width = (Math.random() * 30 + 15) + 'px';
+                leaf.style.height = leaf.style.width;
+                leaf.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                leaf.style.animationDelay = (Math.random() * 5) + 's';
+                hero.appendChild(leaf);
+            }
+        }
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRemedies(); renderTips(); generateDiet(); renderAdminRemedies(); generateLeaves();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appt-date').min = today;
+            document.getElementById('appt-date').value = today;
+        });
+
+        // ===== NAVIGATION =====
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + id).classList.add('active');
+            document.querySelectorAll('.nav-desktop button').forEach(b => {
+                b.classList.toggle('active', b.textContent.toLowerCase().includes(id.slice(0, 4)));
+            });
+            window.scrollTo(0, 0);
+        }
+        function setBottomActive(btn) {
+            document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        // ===== DRAWER =====
+        function toggleDrawer() {
+            document.getElementById('nav-drawer').classList.toggle('open');
+            document.getElementById('hamburger').classList.toggle('open');
+        }
+        function closeDrawer() {
+            document.getElementById('nav-drawer').classList.remove('open');
+            document.getElementById('hamburger').classList.remove('open');
+        }
+        document.addEventListener('click', e => {
+            if (!e.target.closest('#nav-drawer') && !e.target.closest('#hamburger')) closeDrawer();
+        });
+
+        // ===== REMEDIES =====
+        function renderRemedies() {
+            const search = (document.getElementById('remedy-search')?.value || '').toLowerCase();
+            const grid = document.getElementById('remedies-grid');
+            const filtered = customRemedies.filter(r => {
+                const matchCat = currentFilter === 'all' || r.cat === currentFilter;
+                const matchSearch = !search || r.name.toLowerCase().includes(search) || r.treatments.some(t => t.toLowerCase().includes(search));
+                return matchCat && matchSearch;
+            });
+            grid.innerHTML = filtered.length ? filtered.map(r => `
+    <div class="remedy-card">
+      <div class="remedy-header">
+        <span class="remedy-emoji">${r.emoji}</span>
+        <div class="remedy-name">${r.name}</div>
+        <span class="remedy-tag">${r.cat}</span>
+      </div>
+      <div class="remedy-body">
+        <p>${r.desc}</p>
+        <div class="remedy-treatment">
+          <strong>🌿 Natural Treatments:</strong>
+          <ul>${r.treatments.map(t => `<li>${t}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>`).join('') : '<p style="color:var(--text-light)">No remedies found.</p>';
+        }
+        function setFilter(cat, btn) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderRemedies();
+        }
+        function filterRemedies() { renderRemedies(); }
+
+        // ===== APPOINTMENT =====
+        function bookAppointment() {
+            const name = document.getElementById('appt-name').value.trim();
+            const email = document.getElementById('appt-email').value.trim();
+            const concern = document.getElementById('appt-concern').value;
+            const date = document.getElementById('appt-date').value;
+            const type = document.getElementById('appt-type').value;
+            if (!name || !email || !concern || !date) { showToast('⚠️ Fill all required fields'); return; }
+            const appt = { name, email, concern, date, type, id: Date.now() };
+            appointments.push(appt);
+            document.getElementById('appt-list').innerHTML = appointments.map(a => `
+    <div class="appt-item">
+      <div class="name">${a.name}</div>
+      <div class="meta">${a.concern} · ${a.date} · ${a.type}</div>
+      <span class="appt-badge">Confirmed</span>
+    </div>`).join('');
+            updateAdminAppts();
+            document.getElementById('stat-appts').textContent = appointments.length;
+            addActivity(`Appointment booked by ${name}`);
+            ['appt-name', 'appt-email', 'appt-phone', 'appt-notes'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('appt-concern').value = '';
+            showToast(`✅ Booked for ${name} on ${date}`);
+        }
+        function updateAdminAppts() {
+            const tbody = document.getElementById('admin-appts-table');
+            tbody.innerHTML = appointments.length ? appointments.map(a => `
+    <tr><td>${a.name}</td><td>${a.concern}</td><td>${a.date}</td><td>${a.type}</td>
+    <td><button class="tbl-action tbl-delete" onclick="deleteAppt(${a.id})">Cancel</button></td></tr>`).join('') :
+                '<tr><td colspan="5" style="text-align:center;color:var(--text-light)">No appointments</td></tr>';
+        }
+        function deleteAppt(id) {
+            appointments = appointments.filter(a => a.id !== id);
+            updateAdminAppts();
+            document.getElementById('stat-appts').textContent = appointments.length;
+            showToast('Appointment cancelled');
+        }
+
+        // ===== DIET =====
+        function generateDiet() {
+            const cond = document.getElementById('diet-condition').value;
+            const plan = dietPlans[cond] || dietPlans.general;
+            document.getElementById('diet-plan-output').innerHTML = plan.map(meal => `
+    <div class="meal-card">
+      <div class="meal-header"><h3>${meal.icon} ${meal.time}</h3><p>${meal.desc}</p></div>
+      <div class="meal-body">${meal.items.map(item => `
+        <div class="meal-item"><span>${item.e}</span>${item.n}<span class="calorie-badge">${item.cal}</span></div>`).join('')}
+      </div>
+    </div>`).join('');
+        }
+
+        // ===== TIPS =====
+        function renderTips() {
+            document.getElementById('tips-grid').innerHTML = tipsData.map(t => `
+    <div class="tip-card">
+      <div class="tip-top"><span class="tip-cat">${t.cat}</span><div class="tip-title">${t.title}</div></div>
+      <div class="tip-body"><p>${t.body}</p></div>
+      <div class="tip-footer"><span class="tip-author">✍️ ${t.author} · ${t.date}</span>
+      <button class="tip-read">Read more →</button></div>
+    </div>`).join('');
+        }
+
+        // ===== ADMIN =====
+        function adminTab(id, btn) {
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('admin-' + id).classList.add('active');
+            document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+        function renderAdminRemedies() {
+            const tbody = document.getElementById('admin-remedies-table');
+            if (!tbody) return;
+            tbody.innerHTML = customRemedies.map((r, i) => `
+    <tr><td>${r.emoji} ${r.name}</td><td>${r.cat}</td>
+    <td><button class="tbl-action tbl-edit">Edit</button>
+    <button class="tbl-action tbl-delete" onclick="deleteRemedy(${i})">Delete</button></td></tr>`).join('');
+        }
+        function deleteRemedy(index) {
+            customRemedies.splice(index, 1);
+            renderAdminRemedies(); renderRemedies();
+            showToast('Remedy deleted'); addActivity('Remedy deleted by Admin');
+        }
+        function addRemedy() {
+            const name = document.getElementById('new-disease').value.trim();
+            const cat = document.getElementById('new-cat').value;
+            const desc = document.getElementById('new-desc').value.trim();
+            const treatments = document.getElementById('new-treatments').value.split(',').map(t => t.trim()).filter(Boolean);
+            const emoji = document.getElementById('new-emoji').value || '🌿';
+            if (!name || !desc || !treatments.length) { showToast('⚠️ Fill all fields'); return; }
+            customRemedies.unshift({ name, cat, desc, treatments, emoji });
+            renderRemedies(); renderAdminRemedies();
+            ['new-disease', 'new-desc', 'new-treatments', 'new-emoji'].forEach(id => document.getElementById(id).value = '');
+            showToast(`✅ Remedy "${name}" added`);
+            addActivity(`New remedy added: ${name}`);
+        }
+        function addActivity(msg) {
+            const log = document.getElementById('activity-log');
+            const now = new Date().toLocaleTimeString();
+            const row = document.createElement('tr');
+            row.innerHTML = `<td>${msg}</td><td>${now}</td><td><span class="appt-badge">Done</span></td>`;
+            log.insertBefore(row, log.firstChild);
+        }
+
+        // ===== AUTH =====
+        function openModal(tab) { document.getElementById('auth-modal').classList.add('open'); switchTab(tab); }
+        function closeModal() { document.getElementById('auth-modal').classList.remove('open'); }
+        function switchTab(tab) {
+            document.querySelectorAll('.modal-tab').forEach((b, i) => b.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'register')));
+            document.getElementById('form-login').classList.toggle('active', tab === 'login');
+            document.getElementById('form-register').classList.toggle('active', tab === 'register');
+        }
+        function setLoggedIn(name) {
+            ['dbtn-login', 'dbtn-register'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+            const lo = document.getElementById('dbtn-logout'); if (lo) lo.style.display = 'block';
+            ['dkbtn-login', 'dkbtn-register'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none'; });
+            const dklo = document.getElementById('dkbtn-logout'); if (dklo) dklo.style.display = 'inline-flex';
+        }
+        function doLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-pass').value;
+            if (!email || !pass) { showToast('⚠️ Enter email and password'); return; }
+            setLoggedIn(email.split('@')[0]);
+            document.getElementById('login-success').style.display = 'block';
+            setTimeout(() => { closeModal(); document.getElementById('login-success').style.display = 'none'; }, 1500);
+            showToast(`👋 Welcome back!`);
+        }
+        function doRegister() {
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const pass = document.getElementById('reg-pass').value;
+            if (!name || !email || !pass) { showToast('⚠️ Fill all fields'); return; }
+            if (pass.length < 6) { showToast('⚠️ Password min 6 characters'); return; }
+            setLoggedIn(name);
+            const su = document.getElementById('stat-users');
+            su.textContent = parseInt(su.textContent) + 1;
+            addActivity(`New user registered: ${name}`);
+            document.getElementById('reg-success').style.display = 'block';
+            setTimeout(() => { closeModal(); document.getElementById('reg-success').style.display = 'none'; }, 1500);
+            showToast(`🎉 Welcome, ${name}!`);
+        }
+        function logout() {
+            ['dbtn-login', 'dbtn-register'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = ''; });
+            const lo = document.getElementById('dbtn-logout'); if (lo) lo.style.display = 'none';
+            ['dkbtn-login', 'dkbtn-register'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = ''; });
+            const dklo = document.getElementById('dkbtn-logout'); if (dklo) dklo.style.display = 'none';
+            showToast('Logged out successfully');
+        }
+
+        // ===== TOAST =====
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('auth-modal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+    </script>
+</body>
+
+</html>
